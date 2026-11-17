@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Painel SIMA</title>
+  <link rel="stylesheet" href="/painel.css">
+  <script type="module" src="/painel.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="limite barra-topo">
+      <div class="marca">
+        <span class="marca-sinal" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div><strong>SIMA</strong><span>Monitoramento de acesso e fluxo</span></div>
+      </div>
+      <div id="estado-conexao" class="estado-conexao" role="status" data-estado="desconectado">
+        <span class="indicador" aria-hidden="true"></span><span id="texto-conexao">Desconectado</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="limite">
+    <div class="titulo">
+      <h1>Painel de acesso</h1>
+      <p id="ultima-leitura">Aguardando leitura do Arduino</p>
+    </div>
+
+    <section class="conexao" aria-label="Conexão do Arduino">
+      <div>
+        <p class="conexao-titulo">Arduino via USB</p>
+        <p class="conexao-ajuda">Abra no Chrome ou Edge do computador ligado ao Uno.</p>
+      </div>
+      <button id="conectar" type="button" class="botao primario" disabled>Conectar Arduino</button>
+    </section>
+    <p id="mensagem" class="aviso" role="status" hidden></p>
+
+    <section class="numeros" aria-label="Leituras do Arduino">
+      <article class="cartao ocupacao">
+        <div class="rotulo"><span class="marca-ocupacao" aria-hidden="true"></span>Ocupação atual</div>
+        <p class="valor" id="ocupacao">—</p>
+        <p class="unidade">Pessoas no ambiente</p>
+      </article>
+      <article class="cartao">
+        <div class="rotulo"><span class="mini entrada" aria-hidden="true">↘</span>Entradas</div>
+        <p class="valor" id="entradas">—</p>
+      </article>
+      <article class="cartao">
+        <div class="rotulo"><span class="mini saida" aria-hidden="true">↗</span>Saídas</div>
+        <p class="valor" id="saidas">—</p>
+      </article>
+      <article class="cartao alarme">
+        <div class="rotulo"><span class="mini alarme-icone" aria-hidden="true">◌</span>Alarme</div>
+        <p class="alarme-valor" id="alarme" data-armado="false">—</p>
+        <p class="unidade">Botão físico no Uno</p>
+      </article>
+    </section>
+
+    <div class="detalhes">
+      <section class="cartao historico" aria-labelledby="titulo-eventos">
+        <div class="cabecalho-cartao">
+          <div><h2 id="titulo-eventos">Eventos recentes</h2></div>
+          <button id="exportar" class="botao botao-menor" type="button" disabled>Exportar CSV</button>
+        </div>
+        <div class="tabela">
+          <table>
+            <thead><tr><th scope="col">Horário</th><th scope="col">Evento</th><th scope="col">Ocupação</th></tr></thead>
+            <tbody id="eventos"></tbody>
+          </table>
+          <p id="eventos-vazios" class="vazio">Passe pelos sensores para registrar a primeira movimentação.</p>
+        </div>
+      </section>
+
+      <section class="cartao fluxo" aria-labelledby="titulo-fluxo">
+        <div class="cabecalho-cartao">
+          <div>
+            <h2 id="titulo-fluxo">Fluxo recente</h2>
+            <p>Ocupação nas últimas 20 passagens</p>
+          </div>
+        </div>
+        <div class="grafico-wrap">
+          <canvas id="grafico" role="img" aria-label="Gráfico de ocupação sem leituras"></canvas>
+          <p id="grafico-vazio" class="vazio">Aguardando passagens</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
